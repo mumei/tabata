@@ -78,6 +78,8 @@ onBeforeUnmount(() => {
 .announcement h2 {
   color: var(--color-accent);
   font-size: var(--text-md);
+  font-weight: 700;
+  font-synthesis: weight;
 }
 
 .announcement__dates {
