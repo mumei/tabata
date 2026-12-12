@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 
-const expiresAt = Date.parse('2026-12-02T16:00:00+09:00')
+const expiresAt = Date.parse('2027-01-07T09:00:00+09:00')
 const maxTimeout = 2_147_483_647
 const visible = ref(false)
 let expiryTimer: number | undefined
@@ -30,19 +30,50 @@ onBeforeUnmount(() => {
 <template>
   <section v-if="visible" class="announcement" aria-labelledby="announcement-title">
     <div class="announcement__panel">
-      <h2 id="announcement-title">臨時休業のお知らせ</h2>
+      <div>
+        <h2 id="announcement-title">年末年始の営業予定</h2>
+        <p class="announcement__hours">営業時間 9:00〜15:00（水曜定休）</p>
+      </div>
       <dl class="announcement__dates">
-        <div class="announcement__closure">
-          <dt><time datetime="2026-12-01">12月1日（火）</time></dt>
-          <dd><strong>臨時休業</strong></dd>
-        </div>
         <div>
-          <dt><time datetime="2026-12-02">12月2日（水）</time></dt>
+          <dt>
+            <time datetime="2026-12-26">12月26日（土）</time><wbr />〜<time datetime="2026-12-29"
+              >29日（火）</time
+            >
+          </dt>
+          <dd>営業</dd>
+        </div>
+        <div class="announcement__closure">
+          <dt><time datetime="2026-12-30">12月30日（水）</time></dt>
           <dd>定休日</dd>
         </div>
         <div>
-          <dt><time datetime="2026-12-03T09:00:00+09:00">12月3日（木）</time></dt>
-          <dd>朝9時から通常営業</dd>
+          <dt><time datetime="2026-12-31">12月31日（木）</time></dt>
+          <dd>年内最終営業日</dd>
+        </div>
+        <div class="announcement__closure">
+          <dt>
+            <time datetime="2027-01-01">1月1日（金）</time><wbr />〜<time datetime="2027-01-05"
+              >5日（火）</time
+            >
+          </dt>
+          <dd><strong>休業</strong></dd>
+        </div>
+        <div class="announcement__closure">
+          <dt><time datetime="2027-01-06">1月6日（水）</time></dt>
+          <dd>定休日</dd>
+        </div>
+        <div>
+          <dt><time datetime="2027-01-07T09:00:00+09:00">1月7日（木）</time></dt>
+          <dd>年始営業開始</dd>
+        </div>
+        <div>
+          <dt>
+            <time datetime="2027-01-08">1月8日（金）</time><wbr />〜<time datetime="2027-01-10"
+              >10日（日）</time
+            >
+          </dt>
+          <dd>営業</dd>
         </div>
       </dl>
     </div>
@@ -70,6 +101,10 @@ onBeforeUnmount(() => {
   font-size: var(--text-md);
 }
 
+.announcement__hours {
+  font-size: var(--text-sm);
+}
+
 .announcement__dates {
   display: grid;
   gap: 0.125rem;
@@ -77,7 +112,7 @@ onBeforeUnmount(() => {
 
 .announcement__dates > div {
   display: grid;
-  grid-template-columns: 8em minmax(0, 1fr);
+  grid-template-columns: minmax(0, 13em) minmax(7em, 1fr);
   gap: var(--space-xs);
   padding: 0.25rem var(--space-xs);
 }
@@ -92,8 +127,34 @@ onBeforeUnmount(() => {
   font-weight: 700;
 }
 
+.announcement time {
+  white-space: nowrap;
+}
+
 .announcement dd {
   margin: 0;
+}
+
+@media (max-width: 30rem) {
+  .announcement {
+    padding-inline-end: calc(var(--space-lg) + 4.25rem);
+  }
+
+  .announcement__dates {
+    font-size: var(--text-sm);
+  }
+
+  .announcement__dates > div {
+    gap: 0.25rem;
+    padding-inline: 0.25rem;
+  }
+}
+
+@media (max-width: 22rem) {
+  .announcement__dates > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
 }
 
 @media (min-width: 40rem) {
