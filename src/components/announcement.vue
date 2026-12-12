@@ -30,10 +30,7 @@ onBeforeUnmount(() => {
 <template>
   <section v-if="visible" class="announcement" aria-labelledby="announcement-title">
     <div class="announcement__panel">
-      <div>
-        <h2 id="announcement-title">年末年始の営業予定</h2>
-        <p class="announcement__hours">営業時間 9:00〜15:00（水曜定休）</p>
-      </div>
+      <h2 id="announcement-title">年末年始の営業予定</h2>
       <dl class="announcement__dates">
         <div class="announcement__closure">
           <dt><time datetime="2026-12-30">12月30日（水）</time></dt>
@@ -85,10 +82,6 @@ onBeforeUnmount(() => {
   font-size: var(--text-md);
 }
 
-.announcement__hours {
-  font-size: var(--text-sm);
-}
-
 .announcement__dates {
   display: grid;
   gap: 0.125rem;
@@ -120,15 +113,12 @@ onBeforeUnmount(() => {
 }
 
 @media (max-width: 30rem) {
-  .announcement {
-    padding-inline-end: calc(var(--space-lg) + 4.25rem);
-  }
-
   .announcement__dates {
     font-size: var(--text-sm);
   }
 
   .announcement__dates > div {
+    grid-template-columns: 8.5em minmax(0, 1fr);
     gap: 0.25rem;
     padding-inline: 0.25rem;
   }
