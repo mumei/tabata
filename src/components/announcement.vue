@@ -73,8 +73,6 @@ onBeforeUnmount(() => {
   gap: var(--space-sm) var(--space-xl);
   max-width: 50rem;
   margin-inline: auto;
-  border-inline-start: 3px solid var(--color-accent);
-  padding-inline-start: var(--space-md);
 }
 
 .announcement h2 {
