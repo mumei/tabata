@@ -63,7 +63,7 @@ onBeforeUnmount(() => {
 
 <style scoped lang="scss">
 .announcement {
-  padding: var(--space-lg) var(--space-md);
+  padding: var(--space-md);
   background: var(--color-paper-2);
   border-block-end: var(--rule-hair) solid var(--color-rule);
 }
