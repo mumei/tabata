@@ -35,14 +35,6 @@ onBeforeUnmount(() => {
         <p class="announcement__hours">営業時間 9:00〜15:00（水曜定休）</p>
       </div>
       <dl class="announcement__dates">
-        <div>
-          <dt>
-            <time datetime="2026-12-26">12月26日（土）</time><wbr />〜<time datetime="2026-12-29"
-              >29日（火）</time
-            >
-          </dt>
-          <dd>営業</dd>
-        </div>
         <div class="announcement__closure">
           <dt><time datetime="2026-12-30">12月30日（水）</time></dt>
           <dd>定休日</dd>
@@ -66,14 +58,6 @@ onBeforeUnmount(() => {
         <div>
           <dt><time datetime="2027-01-07T09:00:00+09:00">1月7日（木）</time></dt>
           <dd>年始営業開始</dd>
-        </div>
-        <div>
-          <dt>
-            <time datetime="2027-01-08">1月8日（金）</time><wbr />〜<time datetime="2027-01-10"
-              >10日（日）</time
-            >
-          </dt>
-          <dd>営業</dd>
         </div>
       </dl>
     </div>
