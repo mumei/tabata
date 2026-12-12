@@ -87,7 +87,8 @@ onBeforeUnmount(() => {
 
 .announcement__dates > div {
   display: grid;
-  grid-template-columns: minmax(0, 13em) minmax(7em, 1fr);
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
   gap: var(--space-xs);
   padding: 0.25rem var(--space-xs);
 }
@@ -108,6 +109,7 @@ onBeforeUnmount(() => {
 
 .announcement dd {
   margin: 0;
+  text-align: end;
 }
 
 @media (max-width: 30rem) {
@@ -116,16 +118,8 @@ onBeforeUnmount(() => {
   }
 
   .announcement__dates > div {
-    grid-template-columns: 8.5em minmax(0, 1fr);
     gap: 0.25rem;
     padding-inline: 0.25rem;
-  }
-}
-
-@media (max-width: 22rem) {
-  .announcement__dates > div {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
   }
 }
 
