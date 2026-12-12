@@ -113,10 +113,6 @@ onBeforeUnmount(() => {
 }
 
 @media (max-width: 30rem) {
-  .announcement__dates {
-    font-size: var(--text-sm);
-  }
-
   .announcement__dates > div {
     gap: 0.25rem;
     padding-inline: 0.25rem;
